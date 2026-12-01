@@ -1,4 +1,5 @@
-
+const bookingModal = document.getElementById('bookingmodal');
+const bookingform = document.getElementById('bookingForm');
 
 // Services loaded from main.py
 async function loadServices() {
@@ -13,6 +14,9 @@ async function loadServices() {
             throw new Error('Service container not found in the DOM');
         }
         const template = serviceContainer.querySelector('.card');
+        if(!template){
+            throw new Error ("Card template not found")
+        }
 
         serviceContainer.innerHTML = ''; // Clear previous options
 
@@ -25,10 +29,23 @@ async function loadServices() {
             card.querySelector('.description').textContent = service.description;
             card.querySelector('.service-price').textContent = `R${Number(service.price).toFixed(2)}`;
             //card.querySelector('.service-image').src = service.image_url || 'default-image.jpg';
+            
+            //Book now button
+            const bookButton = card.querySelector('.card-btn');
+
+            bookButton.addEventListener("click",()=>{
+                document.getElementById('selectedService').value = service.name;
+                document.getElementById('selectedPrice').value =`R${Number(service.price).toFixed(2)}`;
+                //clear old messages
+                document.getElementById("bookingMessage").textContent="";
+                bookingModal.showModal()
+            })
+
+            return card;
 
             serviceContainer.appendChild(card);
          
-        })
+        });
     }
     catch (error) {
         console.error('Error loading services:', error);

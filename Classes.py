@@ -1,8 +1,9 @@
 class users :
 
-    def __init__(self, name, email):
+    def __init__(self, name,lastname, cellNo):
         self.name = name
-        self.email = email
+        self.last = lastname
+        self.cellNo = cellNo
 
 class appointments :
 

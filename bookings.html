@@ -37,6 +37,45 @@
                 </div>
             </div>
         </div>
+        <!---Booking pop-up-->
+        <dialog id="bookingmodal">
+            
+            <!-- From Uiverse.io by ammarsaa --> 
+        <form class="form" id="bookingForm">
+            <p class="title">Book Your Appointment </p>
+            <p class="message">Book now </p>
+                <div class="flex">'
+                    <lable>
+                        <input type="text" id="selectedService" readonly>
+                    </lable>
+                     <lable>
+                        <input type="text" id="selectedPrice" readonly>
+                    </lable>
+                <label>
+                    <input class="input" type="text" placeholder="" required="">
+                    <span>Firstname</span>
+                </label>
+
+                <label>
+                    <input class="input" type="text" placeholder="" required="">
+                    <span>Lastname</span>
+                </label>
+            </div>  
+                    
+            <label>
+                <input class="input" type="text" maxlength="10" placeholder="" required="">
+                <span>Cell number</span>
+            </label> 
+                
+            <label>
+                <!-- From Uiverse.io by pandey_saurav_ --> 
+                <input placeholder="Search" class="input-date" type="date" />
+            </label>
+            <button class="submit">Submit</button>
+            
+        </form>
+        <p id="bookingMessage"></p>
+        </dialog>
         <div class="div6">
             <footer>
                 <p>&copy;  Booking System created by Kananelo Moloi. All rights reserved.</p>
