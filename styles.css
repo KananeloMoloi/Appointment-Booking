@@ -1,0 +1,171 @@
+/*the page decoaration*/
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(0, 1fr);
+    grid-template-rows: repeat(0, 1fr);
+    gap: 8px;
+}
+    
+.div2 {
+    grid-column: span 3 / span 3;
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.div3 {
+    grid-column: span 3 / span 3;
+    grid-column-start: 2;
+    grid-row-start: 3;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.div4 {
+    grid-column: span 3 / span 3;
+    grid-column-start: 2;
+    grid-row-start: 4;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.div5{
+     grid-column: span 3 / span 3;
+    grid-column-start: 2;
+    grid-row-start: 5;
+}
+
+.div6 {
+    grid-column: span 5 / span 5;
+    grid-row-start: 6;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+        
+/*Styles for the div card for the services offered by the business*/
+
+/* From Uiverse.io by vinodjangid07 */ 
+.card {
+  width: 200px;
+  height: 285px;
+  background: #e7e7e7;
+  padding: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s;
+  position: relative;
+  margin-bottom: 10px;
+
+}
+.wrapper {
+  height: fit-content;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.card-image {
+  width: 100%;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5em;
+  font-weight: 900;
+  transition: all 0.3s;
+}
+.content {
+  height: fit-content;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+}
+.title {
+  font-size: 0.85em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #4d4d4d;
+  margin: 0;
+}
+.price {
+  font-size: 1em;
+  font-weight: 700;
+}
+.card-btn {
+  margin-top: 10px;
+  width: 100%;
+  height: 40px;
+  background-color: rgb(24, 24, 24);
+  border: none;
+  border-radius: 40px;
+  color: white;
+  transition: all 0.3s;
+  cursor: pointer;
+  font-weight: 500;
+}
+.card:hover .card-image {
+  height: 120px;
+}
+.card:hover .card-btn {
+  margin-top: 0;
+}
+.card-btn:hover {
+  background-color: greenyellow;
+  color: rgb(35, 35, 35);
+}
+.card:hover {
+  background-color: white;
+}
+
+.tag {
+  position: absolute;
+  background-color: greenyellow;
+  color: rgb(0, 0, 0);
+  left: 12px;
+  top: 12px;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.75em;
+  font-weight: 500;
+}
+.description {
+  font-size: 0.8em;
+  color: #4d4d4d;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+  white-space: normal;
+}
+/* align in a row of cards */
+#services_offered {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 220px));
+    gap: 25px;
+    justify-content: center;
+    align-items: start;
+    padding: 20px;
+}
+/*Tablet*/
+@media (max-width: 768px) {
+    #services_offered {
+        grid-template-columns: repeat(2, minmax(0, 200px));
+    }
+}
+/*Mobile*/
+@media (max-width: 480px) {
+    #services_offered {
+        grid-template-columns: repeat(1, minmax(0, 200px));
+    }
+}
+        
