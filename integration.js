@@ -1,26 +1,40 @@
+const API_BASE_URL = window.location.origin;
+
 const bookingModal = document.getElementById('bookingmodal');
 const bookingform = document.getElementById('bookingForm');
+const bookingMessage = document.getElementById('bookingMessage');
+const servicesMessage = document.getElementById('servicesMessage');
+
 
 // Services loaded from main.py
 async function loadServices() {
+
+    const serviceContainer = document.getElementById('services_offered');
+    const template = serviceContainer.querySelector('.card');
+
+    if(!template){
+            servicesMessage.textContent ='The service card template could not be found.';
+            return;
+        }
+
     try {
-        const response = await fetch('http://127.0.0.1:8000/services');
+        const response = await fetch(`${API_BASE_URL}/services`);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
         const services = await response.json();
-        const serviceContainer = document.getElementById('services_offered');
-        if (!serviceContainer) {
-            throw new Error('Service container not found in the DOM');
+       
+        if (!Array.isArray(services)|| services===0) {
+            servicesMessage.textContent ='There are currently no services available';
+            return;
         }
-        const template = serviceContainer.querySelector('.card');
-        if(!template){
-            throw new Error ("Card template not found")
-        }
-
+        
+       
         serviceContainer.innerHTML = ''; // Clear previous options
 
-        const cards =  services.map(service=>{
+        servicesMessage.textContent ='';
+
+        services.forEach((service)=>{
             
             const card = template.cloneNode(true);
 
@@ -36,14 +50,19 @@ async function loadServices() {
             bookButton.addEventListener("click",()=>{
                 document.getElementById('selectedService').value = service.name;
                 document.getElementById('selectedPrice').value =`R${Number(service.price).toFixed(2)}`;
+
+                bookingform.reset();
+
+
+                document.getElementById('selectedService').value= service.name;
+                document.getElementById('selectedPrice').value =`R${Number(service.price).toFixed(2)}`;
+
                 //clear old messages
-                document.getElementById("bookingMessage").textContent="";
+                bookingMessage.textContent='';
                 bookingModal.showModal()
-            })
+            });
 
-            return card;
-
-           // serviceContainer.appendChild(card);
+           serviceContainer.appendChild(card);
          
         });
         serviceContainer.innerHTML="";
@@ -53,40 +72,61 @@ async function loadServices() {
     }
     catch (error) {
         console.error('Error loading services:', error);
+        servicesMessage.textContent = 'Could not load services. Check that the python server is running!';
         //document.getElementById('services_offered').textContent = 'Error loading services. Please try again.';
     }
 }
-//close pop up
-document.getElementById('closeModal').addEventListener('click',()=>{
-    bookingModal.close();
-});
+
+
 //submit button to the backend
 bookingform.addEventListener('submit', async(event)=>{
     event.preventDefault();
 
     const bookingData= {
-        service: document.getElementById('selectedSerice').value,
-        price: document.getElementById('selecetedPrice').value,
-        customer_name: document.getElementById('firstName').value,
-        customer_lastname: document.getElementById('lastName').value,
-        cellNo: document.getElementById('cellNo').value,
-        appointment_date: document.getElementById('appointmendate').value,
+        service: document.getElementById('selectedService').value.trim(),
+        price: document.getElementById('selectedPrice').value.trim(),
+        customer_name: document.getElementById('firstName').value.trim(),
+        customer_lastname: document.getElementById('lastName').value.trim(),
+        cellNo: document.getElementById('cellNo').value.trim(),
+        appointment_date: document.getElementById('appointmen_date').value,
         appointment_time: document.getElementById('appointment_time').value
-    }
+    };
+
+    const submitButton = document.getElementById('submitButton');
+    submitButton.disabled =true;
+    bookingMessage.textContent = 'Submitting your appointment...';
+
+
     try{
-        const response = await fetch('https://127.0.0.1:8000/bookings',{
+        const response = await fetch(`${API_BASE_URL}/bookings`,{
             method: 'POST',
             headers:{
                 'Content-Type':'application/json'
             },
             body: JSON.stringify(bookingData)
         })
+
+        const result = await response.json();
+        if(!response.ok){
+            throw new Error(result.error || 'The booking could not be submitted')
+        }
+        bookingMessage.textContent = result.message || 'Booking submitted successfully';
+        bookingform.reset();
+
+        //close the dialoig after showuing the successfull response
+        window.setTimeout(()=> bookingModal.closest(), 1200);
     }
     catch(error){
         console.error('Booking error: ', error);
-        document.getElementById('bookingMessage').textContent= 'Could not submit booking. Please try again!'
+        bookingMessage.textContent= error.message || 'Could not submit booking. Please try again!'
+    }
+    finally{
+        submitButton.disabled = false;
     }
 
 })
-
+//close pop up
+document.getElementById('closeModal').addEventListener('click',()=>{
+    bookingModal.close();
+});
 document.addEventListener('DOMContentLoaded',loadServices);

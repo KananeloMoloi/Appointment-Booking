@@ -31,11 +31,12 @@
                         <p class="description">Service Description</p>
                         <p></p>
                         </div>
-                        <button class="card-btn">Book Now</button>
+                        <button class="card-btn" type="button">Book Now</button>
                     </div>
                     <p class="tag">Service</p>
                 </div>
             </div>
+            <p id="serviceMessage" role="status"></p>
         </div>
         <!---Booking pop-up-->
         <dialog id="bookingmodal">
@@ -43,39 +44,52 @@
             <!-- From Uiverse.io by ammarsaa --> 
         <form class="form" id="bookingForm">
             <p class="title">Book Your Appointment </p>
-            <p class="message">Book now </p>
+            <p class="message">Enter Your Details To Request An Appoiintment. </p>
                 <div class="flex">'
                     <lable>
-                        <input type="text" id="selectedService" readonly>
+                        <input type="text" id="selectedService" readonly required>
+                        <span>Selected Service</span>
                     </lable>
                      <lable>
-                        <input type="text" id="selectedPrice" readonly>
+                        <input type="text" id="selectedPrice" readonly required>
+                        <span>Price</span>
                     </lable>
                 <label>
-                    <input class="input" type="text" placeholder="" required="">
+                    <input class="input" type="text" id="firstName" name="firstName" placeholder="" required>
                     <span>Firstname</span>
                 </label>
 
                 <label>
-                    <input class="input" type="text" placeholder="" required="">
+                    <input class="input" type="text" id="lastName" name="lastName" placeholder="" required>
                     <span>Lastname</span>
                 </label>
             </div>  
                     
             <label>
-                <input class="input" type="text" maxlength="10" placeholder="" required="">
+                <input class="input" type="tel" id="cellNo" name="cellNo" maxlength="15" placeholder="" required>
                 <span>Cell number</span>
             </label> 
                 
             <label>
                 <!-- From Uiverse.io by pandey_saurav_ --> 
-                <input placeholder="Search" class="input-date" type="date" />
+                <input placeholder="Search" class="input-date" type="date" id="appointment_date" name="appointment_date" />
             </label>
-            <button class="submit">Submit</button>
+
+            <label>
+                <!-- From Uiverse.io by pandey_saurav_ --> 
+                <input placeholder="Search" class="input-time" type="time" id="appointment_time" name="appointment_time" />
+            </label>
+
+            <p id="bookingMessage" role="status" aria-live="polite"></p>
+
+            <button class="submit" id="submitBooking" type="submit">Submit</button>
+
+            <button class="card-btn" id="closeModal" type="button">Close</button>
             
         </form>
         <p id="bookingMessage"></p>
         </dialog>
+        
         <div class="div6">
             <footer>
                 <p>&copy;  Booking System created by Kananelo Moloi. All rights reserved.</p>
