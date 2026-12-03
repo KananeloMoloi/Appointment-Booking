@@ -1,4 +1,8 @@
 /*the page decoaration*/
+/* Lock background scrolling when booking form is open */
+body.modal-open {
+    overflow: hidden;
+}
 
 .parent {
     display: grid;
@@ -109,7 +113,7 @@
   background-color: rgb(24, 24, 24);
   border: none;
   border-radius: 40px;
-  color: white;
+  color: rgb(236, 236, 236);
   transition: all 0.3s;
   cursor: pointer;
   font-weight: 500;
@@ -180,12 +184,24 @@
     border-radius: 12px;
     padding: 25px;
     box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+
+     max-height: 85vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #00bfff #222;
 }
 
 #bookingModal::backdrop {
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
 }
 
+/* Keep scrolling inside the form */
+#bookingmodal {
+    touch-action: pan-y;
+}
 #bookingModal h2 {
     text-align: center;
     margin-bottom: 20px;
@@ -210,7 +226,7 @@
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    background: greenyellow;
+    background: rgb(47, 172, 255);
     font-weight: bold;
 }
 
@@ -237,7 +253,7 @@
   border: 1px solid #333;
 }
 
-.title {
+.title-form {
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -1px;
@@ -248,19 +264,19 @@
   color: #00bfff;
 }
 
-.title::before {
+.title-form::before {
   width: 18px;
   height: 18px;
 }
 
-.title::after {
+.title-form::after {
   width: 18px;
   height: 18px;
   animation: pulse 1s linear infinite;
 }
 
-.title::before,
-.title::after {
+.title-form::before,
+.title-form::after {
   position: absolute;
   content: "";
   height: 16px;
@@ -292,6 +308,7 @@
   display: flex;
   width: 100%;
   gap: 6px;
+  margin-bottom: 10px;
 }
 
 .form label {
@@ -299,18 +316,19 @@
 }
 
 .form label .input {
-  background-color: #333;
-  color: #fff;
+  background-color: #ffffff;
+  color: #000000;
   width: 100%;
   padding: 20px 05px 05px 10px;
   outline: 0;
   border: 1px solid rgba(105, 105, 105, 0.397);
   border-radius: 10px;
+  margin-bottom: 10px;
 }
 
 .form label .input + span {
-  color: rgba(255, 255, 255, 0.5);
-  position: absolute;
+  color: rgba(0, 0, 0, 0.5);
+  position:absolute;
   left: 10px;
   top: 0px;
   font-size: 0.9em;
@@ -325,7 +343,7 @@
 
 .form label .input:focus + span,
 .form label .input:valid + span {
-  color: #00bfff;
+  color: #000000;
   top: 0px;
   font-size: 0.7em;
   font-weight: 600;
@@ -380,4 +398,106 @@
   border: 2px solid #4a9dec;
   box-shadow: 0px 0px 0px 7px rgb(74, 157, 236, 20%);
   background-color: white;
+}
+
+
+/* Selected service and price alignment */
+.selected-input {
+    background-color: #363636;
+    color: #fff;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    outline: none;
+    border: 1px solid rgba(105, 105, 105, 0.397);
+    border-radius: 10px;
+}
+
+/* Keep selected fields next to each other */
+.selected-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 10%;
+}
+
+/* Labels above their inputs */
+.selected-fields .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+/* Cell Number */
+#cellNo {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+/* Appointment Date */
+#appointment_date {
+    display: block;
+    width: 100%;
+    height: 45px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+/* Appointment Time */
+#appointment_time {
+    display: block;
+    width: 100%;
+    height: 45px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+/* Keep the date and time fields aligned */
+.form label:has(#cellNo),
+.form label:has(#appointment_date),
+.form label:has(#appointment_time) {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Submit and Close buttons */
+.form .submit,
+.form #closeModal {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+/* Close Modal Button */
+.card-btn-close {
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 10px;
+
+    background-color: transparent;
+    color: #d33434;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.card-btn-close:hover {
+    background-color: #ff4545;
+    border-color: #ff4545;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Click effect */
+.card-btn-close:active {
+    transform: scale(0.97);
 }

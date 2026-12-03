@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Booking System</title>
-        <script src="integration.js"></script>
+        <script src="integration.js" defer></script>
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
@@ -43,18 +43,18 @@
             
             <!-- From Uiverse.io by ammarsaa --> 
         <form class="form" id="bookingForm">
-            <p class="title">Book Your Appointment </p>
+            <p class="title-form">Book Your Appointment </p>
             <p class="message">Enter Your Details To Request An Appoiintment. </p>
-                <div class="flex">'
-                    <lable>
-                        <input type="text" id="selectedService" readonly required>
+             <lable >
+                        <input class="selected-input" type="text" id="selectedService" readonly required>
                         <span>Selected Service</span>
                     </lable>
                      <lable>
-                        <input type="text" id="selectedPrice" readonly required>
+                        <input class="selected-input" type="text" id="selectedPrice" readonly required>
                         <span>Price</span>
                     </lable>
                 <label>
+                <div class="flex">
                     <input class="input" type="text" id="firstName" name="firstName" placeholder="" required>
                     <span>Firstname</span>
                 </label>
@@ -84,12 +84,12 @@
 
             <button class="submit" id="submitBooking" type="submit">Submit</button>
 
-            <button class="card-btn" id="closeModal" type="button">Close</button>
+            <button class="card-btn-close" id="closeModal" type="button">Close</button>
             
         </form>
         <p id="bookingMessage"></p>
         </dialog>
-        
+
         <div class="div6">
             <footer>
                 <p>&copy;  Booking System created by Kananelo Moloi. All rights reserved.</p>
