@@ -96,7 +96,7 @@ bookingform.addEventListener('submit', async(event)=>{
         appointment_time: document.getElementById('appointment_time').value
     };
 
-    const submitButton = document.getElementById('submitButton');
+    const submitButton = document.getElementById('submitBooking');
     submitButton.disabled =true;
     bookingMessage.textContent = 'Submitting your appointment...';
 

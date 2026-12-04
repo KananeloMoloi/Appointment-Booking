@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+</head>
+<body>
+    <main class="dashboard-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">APPOINTMENT MANAGEMENT</p>
+                <h1>Dashboard</h1>
+                <p class="subheading">Review and manage incoming appointment requests.</p>
+            </div>
+            <div class="top-actions">
+                <a class="back-link" href="bookings.html">← Booking page</a>
+                <button id="refreshButton" class="button button-light" type="button">↻ Refresh</button>
+            </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Appointment overview">
+            <article class="stat-card"><span>Total appointments</span><strong id="totalCount">0</strong><small>All requests received</small></article>
+            <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong><small>Awaiting review</small></article>
+            <article class="stat-card"><span>Upcoming</span><strong id="upcomingCount">0</strong><small>Future appointments</small></article>
+            <article class="stat-card"><span>Today</span><strong id="todayCount">0</strong><small>Scheduled for today</small></article>
+        </section>
+
+        <section class="panel notifications-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">INBOX</p>
+                    <h2>Notifications <span id="unreadBadge" class="count-badge">0</span></h2>
+                </div>
+                <button id="markReadButton" class="text-button" type="button">Mark all as read</button>
+            </div>
+            <div id="notificationsList" class="notifications-list">
+                <p class="muted">Loading notifications...</p>
+            </div>
+        </section>
+
+        <section class="panel appointments-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">BOOKING RECORDS</p>
+                    <h2>Appointments</h2>
+                </div>
+                <span id="resultsCount" class="muted">0 records</span>
+            </div>
+
+            <div class="filters">
+                <label class="search-field">
+                    <span>Search</span>
+                    <input id="searchInput" type="search" placeholder="Name, cell number or service">
+                </label>
+                <label>
+                    <span>Status</span>
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option>Pending</option>
+                        <option>Confirmed</option>
+                        <option>Completed</option>
+                        <option>Cancelled</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Appointment date</span>
+                    <input id="dateFilter" type="date">
+                </label>
+                <label>
+                    <span>Sort by</span>
+                    <select id="sortSelect">
+                        <option value="date_asc">Date: earliest first</option>
+                        <option value="date_desc">Date: latest first</option>
+                        <option value="time_asc">Time: earliest first</option>
+                        <option value="time_desc">Time: latest first</option>
+                        <option value="name_asc">Customer name: A–Z</option>
+                        <option value="received_desc">Recently received</option>
+                    </select>
+                </label>
+                <button id="clearFilters" class="button button-light clear-button" type="button">Clear filters</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Customer</th><th>Contact</th><th>Service</th>
+                            <th>Price</th><th>Appointment</th><th>Received</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsBody">
+                        <tr><td colspan="8" class="empty-state">Loading appointments...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="dashboardMessage" class="dashboard-message" role="status"></p>
+        </section>
+        <footer>Appointment Booking System · Local administration view</footer>
+    </main>
+</body>
+</html>
